@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    @apply bg-[#030712] text-gray-100;
+}
+
+@layer utilities {
+    .text-glow {
+        text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+    }
+}
+
+/* Custom Scrollbar - Global */
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Cyber Theme Scrollbar */
+.cyber ::-webkit-scrollbar-thumb {
+    background: #22d3ee;
+    /* Cyan */
+    border-radius: 5px;
+    border: 2px solid #111827;
+    /* Dark border to separate from track */
+}
+
+.cyber ::-webkit-scrollbar-track {
+    background: #111827;
+    /* Dark Gray */
+}
+
+.cyber ::-webkit-scrollbar-thumb:hover {
+    background: #06b6d4;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+/* Persona 5 Theme Scrollbar */
+.persona ::-webkit-scrollbar-thumb {
+    background: #D8000C;
+    /* P5 Red */
+    border: 2px solid #000000;
+    transform: skew(-10deg);
+}
+
+.persona ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    background-image: linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000),
+        linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000);
+    background-size: 10px 10px;
+}
+
+.persona ::-webkit-scrollbar-thumb:hover {
+    background: #FF0000;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Persona 5 Animations */
+@keyframes personaSlash {
+    0% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform: scale(1);
+    }
+
+    50% {
+        clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+        transform: scale(0.95) rotate(-1deg);
+    }
+
+    100% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes personaShake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-2px) rotate(-1deg);
+    }
+
+    75% {
+        transform: translateX(2px) rotate(1deg);
+    }
+}
+
+@keyframes personaSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px) skewX(-20deg);
+        clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) skewX(0deg);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+/* Global Persona Button Styles */
+.persona button {
+    transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.persona button:active {
+    transform: scale(0.95) skewX(-10deg) !important;
+    filter: invert(1);
+}
+
+.persona nav a:active {
+    transform: scale(0.9) rotate(-3deg) !important;
+    color: #D8000C !important;
+}
+
+.persona-bg-pattern {
+    background-color: #1a1a1a;
+    background-image:
+        linear-gradient(30deg, #111 12%, transparent 12.5%, transparent 87%, #111 87.5%, #111),
+        linear-gradient(150deg, #111 12%, transparent 12.5%, transparent 87%, #111 87.5%, #111),
+        linear-gradient(30deg, #111 12%, transparent 12.5%, transparent 87%, #111 87.5%, #111),
+        linear-gradient(150deg, #111 12%, transparent 12.5%, transparent 87%, #111 87.5%, #111),
+        radial-gradient(circle at 50% 50%, #222 5%, transparent 5.5%);
+    background-size: 40px 70px;
+    background-position: 0 0, 0 0, 20px 35px, 20px 35px, 0 0;
+}
+
+/* Persona Text Glitch */
+@keyframes personaTextGlitch {
+    0% {
+        transform: translate(0);
+    }
+
+    20% {
+        transform: translate(-2px, 2px);
+    }
+
+    40% {
+        transform: translate(-2px, -2px);
+    }
+
+    60% {
+        transform: translate(2px, 2px);
+    }
+
+    80% {
+        transform: translate(2px, -2px);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+/* Cyber Glitch Effect - RGB Split + CRT */
+@keyframes cyberGlitchIn {
+    0% {
+        opacity: 0;
+        clip-path: inset(50% 0 50% 0);
+        transform: scale(1.2);
+        filter: hue-rotate(90deg) contrast(2);
+    }
+
+    10% {
+        clip-path: inset(10% 0 80% 0);
+        filter: hue-rotate(0deg) contrast(1.5);
+    }
+
+    30% {
+        clip-path: inset(80% 0 10% 0);
+    }
+
+    50% {
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes cyberScanline {
+    0% {
+        background-position: 0 0;
+        opacity: 1;
+    }
+
+    100% {
+        background-position: 0 100%;
+        opacity: 0;
+    }
+}
+
+.perspective-container {
+    perspective: 2500px;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.persona-transition {
+    position: relative;
+    background: #1a1a1a;
+    overflow: hidden;
+    animation: personaSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.persona-transition::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 10px,
+            rgba(216, 0, 12, 0.05) 10px,
+            rgba(216, 0, 12, 0.05) 20px);
+    animation: personaBgMove 20s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes personaBgMove {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.cyber-transition {
+    animation: cyberGlitchIn 0.4s steps(5) forwards;
+    backface-visibility: hidden;
+    position: relative;
+    background: #0f172a;
+    /* Slate-900 */
+}
+
+/* CRT Scanline Overlay */
+.cyber-transition::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(34, 211, 238, 0.1) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 50;
+    animation: cyberScanline 0.4s linear forwards;
+}
