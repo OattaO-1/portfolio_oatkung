@@ -1,11 +1,14 @@
 {
   "name": "portfolio-app",
+  "homepage": "https://OattaO-1.github.io/portfolio_oatkung/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "predeploy": "npm run build",
+    "deploy": "npx -y gh-pages -d dist",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -5,7 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
 import { cn } from '../utils/cn';
-import logo from '../assets/logo.jpg';
+// import logo from '../assets/logo.jpg';
 
 const Navbar = () => {
     const { theme, toggleTheme } = useTheme();
@@ -40,14 +40,17 @@ const Navbar = () => {
                             "w-12 h-12 flex items-center justify-center transition-all duration-300 overflow-hidden",
                             theme === 'cyber' ? "rounded-xl group-hover:shadow-[0_0_20px_rgba(6,182,212,0.6)] ring-2 ring-cyan-500/50" : "transform -skew-x-12 border-2 border-[#D8000C] group-hover:rotate-12 bg-black"
                         )}>
-                            <img
+                            {/* <img
                                 src={logo}
                                 alt="Logo"
                                 className={cn(
                                     "w-full h-full object-cover",
                                     theme === 'persona' && "transform skew-x-12 scale-110" // Counter-skew for persona if needed, or just let it be styled
                                 )}
-                            />
+                            /> */}
+                            <div className="w-full h-full bg-cyan-500/20 flex items-center justify-center text-xs font-bold text-cyan-400">
+                                OT
+                            </div>
                         </div>
                         <span className={cn(
                             "font-bold text-xl tracking-tight transition-colors",
@@ -141,6 +144,7 @@ const Navbar = () => {
                             onClick={toggleTheme}
                             className={cn(
                                 "p-2 transition-all duration-300",
+                                "bg-slate-800 text-cyan-400 hover:bg-slate-700 rounded-lg hover:shadow-[0_0_15px_rgba(6,182,212,0.4)]",
                                 theme === 'cyber'
                                     ? "bg-slate-800 text-cyan-400 hover:bg-slate-700 rounded-lg hover:shadow-[0_0_15px_rgba(6,182,212,0.4)]"
                                     : "bg-black border border-[#D8000C] text-[#D8000C] hover:bg-[#D8000C] hover:text-black -skew-x-12"
